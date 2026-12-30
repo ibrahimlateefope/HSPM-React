@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | HSPM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>HSPM Admin</h2>
+            <small style="opacity: 0.7;">Content Management</small>
+        </div>
+
+        <nav class="sidebar-menu">
+            <div class="menu-item active" onclick="showSection('dashboard', this)">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </div>
+            <div class="menu-item" onclick="showSection('analytics', this)">
+                <i class="fas fa-chart-line"></i> Analytics
+            </div>
+            <div class="menu-item" onclick="showSection('sermons', this)">
+                <i class="fas fa-video"></i> Prayer
+            </div>
+            <div class="menu-item" onclick="showSection('devotionals', this)">
+                <i class="fas fa-book-open"></i> Devotionals
+            </div>
+            <div class="menu-item" onclick="showSection('events', this)">
+                <i class="fas fa-calendar-alt"></i> Events
+            </div>
+            <div class="menu-item" onclick="showSection('testimonies', this)">
+                <i class="fas fa-comment-dots"></i> Testimonies
+            </div>
+            <div class="menu-item" onclick="showSection('prayers', this)">
+                <i class="fas fa-hands-praying"></i> Prayer Requests
+            </div>
+            <div class="menu-item" onclick="showSection('subscribers', this)">
+                <i class="fas fa-envelope-open-text"></i> Subscribers &amp; Email
+            </div>
+            <div class="menu-item" onclick="showSection('settings', this)">
+                <i class="fas fa-cogs"></i> Settings (Giving)
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <button class="mobile-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 id="page-title">Overview</h1>
+            <div class="user-profile">
+                <span style="font-weight: 600;">Admin</span>
+                <i class="fas fa-user-circle" style="font-size: 1.5rem; margin-left: 10px; color: var(--primary-color);"></i>
+            </div>
+        </div>
+
+        <!-- 1. DASHBOARD OVERVIEW -->
+        <div id="section-dashboard" class="admin-section active" style="display: block;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3 id="stat-sermons">0</h3>
+                        <p>Total Prayers</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-video"></i></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3 id="stat-prayers">0</h3>
+                        <p>Pending Prayers</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-praying-hands"></i></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3 id="stat-testimonies">0</h3>
+                        <p>New Testimonies</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-comments"></i></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3 id="stat-events">0</h3>
+                        <p>Upcoming Events</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. ANALYTICS -->
+        <div id="section-analytics" class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line" style="margin-right:8px; color:#5d001e;"></i>Website Analytics</h2>
+            </div>
+
+            <!-- Stat Cards Row -->
+            <div class="stats-grid" style="margin-bottom: 30px;">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3 id="analytics-total">—</h3>
+                        <p>Total Visits</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-eye"></i></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3 id="analytics-today">—</h3>
+                        <p>Visits Today</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3 id="analytics-week">—</h3>
+                        <p>This Week</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-calendar-week"></i></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3 id="analytics-device">—</h3>
+                        <p>Top Device</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-mobile-alt"></i></div>
+                </div>
+                <div class="stat-card" onclick="openModal('modal-countries')" style="cursor:pointer;" title="Click to see top 15 countries">
+                    <div class="stat-info">
+                        <h3 id="analytics-country">—</h3>
+                        <p>Top Country <i class="fas fa-chevron-right" style="font-size:0.65rem; color:#aaa; margin-left:4px;"></i></p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-globe-africa"></i></div>
+                </div>
+            </div>
+
+            <!-- Bar Chart -->
+            <div class="card" style="padding: 24px;">
+                <h3 style="margin-bottom: 20px; font-size: 1rem; color: #555;">Visits — Last 7 Days</h3>
+                <div id="analytics-chart" class="analytics-chart"></div>
+            </div>
+        </div>
+
+        <!-- 3. SERMON MANAGEMENT -->
+        <div id="section-sermons" class="admin-section">
+            <div class="section-header">
+                <h2>Manage Sermons</h2>
+                <button class="btn btn-primary" onclick="openModal('modal-sermon')"><i class="fas fa-plus"></i> Add Sermon</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Title</th>
+                            <th>Preacher</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-sermons"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4. DEVOTIONAL MANAGEMENT -->
+        <div id="section-devotionals" class="admin-section">
+            <div class="section-header">
+                <h2>Manage Devotionals</h2>
+                <button class="btn btn-primary" onclick="openModal('modal-devotional')"><i class="fas fa-plus"></i> Add Devotional</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date &amp; Time</th>
+                            <th>Title</th>
+                            <th>Scripture</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-devotionals"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5. EVENT MANAGEMENT -->
+        <div id="section-events" class="admin-section">
+            <div class="section-header">
+                <h2>Manage Events</h2>
+                <button class="btn btn-primary" onclick="openModal('modal-event')"><i class="fas fa-plus"></i> Add Event</button>
+            </div>
+            <div id="events-grid-admin" class="grid-container" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));"></div>
+        </div>
+
+        <!-- 6. TESTIMONY MANAGEMENT -->
+        <div id="section-testimonies" class="admin-section">
+            <div class="section-header">
+                <h2>Testimony Inbox</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Content</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-testimonies"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 7. PRAYER REQUESTS -->
+        <div id="section-prayers" class="admin-section">
+            <div class="section-header">
+                <h2>Prayer Requests</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Request</th>
+                            <th>Visibility</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-prayers"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 8. SUBSCRIBERS & BULK EMAIL -->
+        <div id="section-subscribers" class="admin-section">
+            <div class="section-header">
+                <h2>Subscribers &amp; Bulk Email</h2>
+            </div>
+
+            <div class="stats-grid" style="margin-bottom: 24px;">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3 id="stat-subscribers">—</h3>
+                        <p>Total Subscribers</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                </div>
+            </div>
+
+            <div class="card" style="max-width: 700px; margin-bottom: 30px;">
+                <h3 style="margin-bottom: 16px; color: #5d001e;">
+                    <i class="fas fa-paper-plane"></i> Send Email to All Subscribers
+                </h3>
+                <form id="form-bulk-email">
+                    <label>Email Subject</label>
+                    <input type="text" id="bulk-subject" placeholder="e.g. This Week's Devotional" required>
+                    <label>Message</label>
+                    <textarea id="bulk-message" rows="8"
+                        placeholder="Type your message here. This will be sent to all subscribers..."
+                        required style="width:100%; resize:vertical; margin-top:6px; padding:10px; border:1px solid #ddd; border-radius:6px;"></textarea>
+                    <div style="display:flex; align-items:center; gap:12px; margin-top:14px; flex-wrap:wrap;">
+                        <button type="submit" class="btn btn-primary" id="btn-send-email">
+                            <i class="fas fa-paper-plane"></i> Send to All Subscribers
+                        </button>
+                        <span id="bulk-email-status" style="font-size:0.9rem;"></span>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 16px;">Subscriber List</h3>
+                <div class="table-wrap">
+                    <table style="width:100%; border-collapse:collapse;">
+                        <thead>
+                            <tr style="background:#f5f5f5;">
+                                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Name</th>
+                                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Email</th>
+                                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Date</th>
+                                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-subscribers">
+                            <tr><td colspan="4" style="padding:12px;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. SETTINGS -->
+        <div id="section-settings" class="admin-section">
+            <div class="section-header">
+                <h2>Giving Configuration</h2>
+            </div>
+            <div class="card" style="max-width: 600px;">
+                <form id="settings-form">
+                    <label>Bank Name</label>
+                    <input type="text" id="set-bank" placeholder="e.g. GTBank" required>
+                    <label>Account Number</label>
+                    <input type="text" id="set-account-num" placeholder="0123456789" required>
+                    <label>Account Name</label>
+                    <input type="text" id="set-account-name" placeholder="HSPM Giving" required>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODALS -->
+
+    <!-- Add Sermon Modal -->
+    <div id="modal-sermon" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-sermon')">&times;</span>
+            <h3>Add New Sermon</h3>
+            <form id="form-sermon">
+                <input type="text" id="sermon-title" placeholder="Sermon Title" required>
+                <input type="text" id="sermon-preacher" placeholder="Preacher Name" required>
+                <input type="date" id="sermon-date" required>
+                <label>YouTube Link (Video)</label>
+                <input type="url" id="sermon-youtube" placeholder="https://youtube.com/...">
+                <label>Mixlr Link (Audio)</label>
+                <input type="url" id="sermon-mixlr" placeholder="https://mixlr.com/...">
+                <button type="submit" class="btn btn-primary">Publish Sermon</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Devotional Modal -->
+    <div id="modal-devotional" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-devotional')">&times;</span>
+            <h3>Add Daily Devotional</h3>
+            <form id="form-devotional">
+                <label>Publish Date &amp; Time</label>
+                <input type="datetime-local" id="dev-date" required>
+                <small style="display:block; margin:-10px 0 14px; color:#888;">
+                    Set this to now to publish immediately, or a future date/time to schedule it — it goes live on its own the moment that time arrives.
+                </small>
+                <input type="text" id="dev-title" placeholder="Topic" required>
+                <input type="text" id="dev-scripture" placeholder="Scripture Reference" required>
+                <textarea id="dev-content" rows="6" placeholder="The Word for today..." required></textarea>
+                <button type="submit" class="btn btn-primary">Save Devotional</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="modal-event" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-event')">&times;</span>
+            <h3>Add Upcoming Event</h3>
+            <form id="form-event">
+                <input type="text" id="event-title" placeholder="Event Name" required>
+                <input type="datetime-local" id="event-date" required>
+                <textarea id="event-desc" placeholder="Short Description" required></textarea>
+                <label>Event Link <small style="color:#888;">(optional — e.g. registration, livestream)</small></label>
+                <input type="url" id="event-link" placeholder="https://...">
+                <label>Event Poster <small style="color:#888;">(optional)</small></label>
+                <input type="file" id="event-image" accept="image/*">
+                <button type="submit" class="btn btn-primary">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Countries Modal -->
+    <div id="modal-countries" class="modal">
+        <div class="modal-content" style="max-width:420px;">
+            <span class="close-modal" onclick="closeModal('modal-countries')">&times;</span>
+            <h3><i class="fas fa-globe-africa" style="margin-right:8px; color:#5d001e;"></i>Top 15 Countries</h3>
+            <div id="countries-list" style="margin-top:18px;"></div>
+        </div>
+    </div>
+    <div id="modal-edit-devotional" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('modal-edit-devotional')">&times;</span>
+        <h2>Edit Devotional</h2>
+        <form id="form-edit-devotional">
+            <input type="hidden" id="edit-devo-id">
+            
+            <div class="form-group">
+                <label>Title / Topic</label>
+                <input type="text" id="edit-devo-title" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Publish Date &amp; Time</label>
+                <input type="datetime-local" id="edit-devo-date" required>
+                <small style="display:block; margin-top:6px; color:#888;">
+                    Set a future date/time to reschedule this devotional instead of publishing it now.
+                </small>
+            </div>
+            
+            <div class="form-group">
+                <label>Scripture</label>
+                <input type="text" id="edit-devo-scripture" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Message Content</label>
+                <textarea id="edit-devo-content" rows="6" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Update Devotional</button>
+        </form>
+    </div>
+</div>
+
+    <!-- View Testimony Modal -->
+    <div id="modal-view-testimony" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width:560px;">
+            <span class="close-modal" onclick="closeModal('modal-view-testimony')">&times;</span>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; padding-right:20px;">
+                <h3 style="margin:0;">Testimony</h3>
+                <span id="view-testimony-status" class="status-badge pending">pending</span>
+            </div>
+            <div id="view-testimony-image-wrap" style="text-align:center; margin-bottom:16px;">
+                <img id="view-testimony-image" src="" alt="" style="max-width:100%; max-height:260px; border-radius:8px; object-fit:cover;">
+            </div>
+            <p style="font-weight:600; color:#5d001e; margin-bottom:2px;" id="view-testimony-name">Name</p>
+            <small style="color:#888; display:block; margin-bottom:16px;" id="view-testimony-date"></small>
+            <div id="view-testimony-content" style="line-height:1.8; white-space:pre-wrap; border-left:3px solid #c9a84c; padding:12px 16px; background:#faf8f5; border-radius:0 6px 6px 0;"></div>
+            <div style="display:flex; gap:10px; margin-top:22px; flex-wrap:wrap;">
+                <button id="view-testimony-approve-btn" class="action-btn btn-approve" style="padding:10px 18px;"><i class="fas fa-check"></i> Approve</button>
+                <button id="view-testimony-delete-btn" class="action-btn btn-delete" style="padding:10px 18px;"><i class="fas fa-trash"></i> Delete</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Toast -->
+    <div id="toast" class="toast">Operation Successful</div>
+
+    <!-- Scripts -->
+    <script src="config.js" type="module"></script>
+    <script src="admin.js" type="module"></script>
+
+    <script>
+        function showSection(sectionId, element) {
+            document.querySelectorAll('.admin-section').forEach(sec => {
+                sec.style.display = 'none';
+                sec.classList.remove('active');
+            });
+            document.getElementById('section-' + sectionId).style.display = 'block';
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById('page-title').innerText = element.innerText.trim();
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
